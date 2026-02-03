@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Comic Sans MS", "Segoe UI", cursive;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 22px;
+      text-align: center;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1em;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 30%;
+      bottom: 10px;
+    }
+
+    #noBtn {
+      background: #ddd;
+      color: #333;
+      right: 30%;
+      bottom: 10px;
+    }
+
+    .shyMsg {
+      font-size: 0.9em;
+      color: #ff4d6d;
+      margin-top: 15px;
+      min-height: 20px;
+    }
+
+    /* POPUP */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 5;
+    }
+
+    .popup-content {
+      background: white;
+      border-radius: 22px;
+      padding: 25px;
+      max-width: 420px;
+      text-align: center;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-content h2 {
+      color: #ff4d6d;
+      margin-bottom: 15px;
+    }
+
+    .popup-content p {
+      color: #444;
+      white-space: pre-line;
+      font-size: 0.95em;
+    }
+
+    .closeBtn {
+      margin-top: 15px;
+      background: #ff4d6d;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 22px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* FLOATING HEARTS */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Chikuu(Sutirtha) 💕</h1>
+    <p>Will you be my Valentine? 💌</p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 💖</button>
+      <button id="noBtn">NO 🙈</button>
+    </div>
+
+    <div class="shyMsg" id="shyMsg"></div>
+  </div>
+
+  <!-- YES POPUP -->
+  <div class="popup" id="yesPopup">
+    <div class="popup-content">
+      <h2>💘 You said YES 💘</h2>
+      <p>
+My dearest Chikuu(Sutirtha),
+
+No matter where life takes us, I hope you always remember this — you are deeply loved, endlessly appreciated, and incredibly special to me. Thank you for being you, and for choosing me every day, staying by my side through ups and downs.
+
+Forever yours,
+Shru(Shreya)
+      </p>
+      <button class="closeBtn" onclick="closePopup()">Aww 🥹💖</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const shyMsg = document.getElementById("shyMsg");
+    const yesPopup = document.getElementById("yesPopup");
+
+    const shyTexts = [
+      "🙈 hehe stop trying",
+      "😳 no is feeling shy",
+      "🥺 my heart says no-no",
+      "💗 just say YES already",
+      "😭 emotionally impossible"
+    ];
+
+    function moveNoButton() {
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      shyMsg.textContent = shyTexts[Math.floor(Math.random() * shyTexts.length)];
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      yesPopup.style.display = "flex";
+    });
+
+    function closePopup() {
+      yesPopup.style.display = "none";
+    }
+
+    /* FLOATING HEARTS */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 350);
+  </script>
+
+</body>
+</html>
